@@ -1,0 +1,302 @@
+Frontend Requirements (HTML + CSS + Bootstrap 5 + JS)
+Theme
+
+Futuristic neon/cyber theme: Electric Blue, Neon Purple, Cyber Green, Jet Black
+
+Glassmorphism, glowing borders, particle effects
+
+Micro-interactions, animated progress bars, confetti, XP bursts
+
+Video banners + smooth transitions
+
+Light/dark toggle using CSS variables
+
+Pages
+
+Landing Page
+
+Challenges + Challenge Detail
+
+Internship System + Internship Dashboard
+
+Community (Feed, Post, Discussion Page, Events Tab, Suggested Users)
+
+Community Guidelines
+
+Submissions Gallery
+
+Discussion Boards
+
+Profile Dashboard
+
+Leaderboard
+
+Jobs & Recruiters
+
+Organization Page
+
+Admin Panel (Frontend)
+
+Create Post Page with multi-image upload (no cropping/half-cut)
+
+Full messaging UI for recruiter ↔ candidate chat
+
+Social system (Follow / Unfollow)
+
+Event Registration Page
+
+Responsiveness
+
+Desktop: full animated layouts
+
+Tablet: collapsible side menu
+
+Mobile: bottom tab navigation
+
+Keyboard navigation + ARIA accessibility
+
+Frontend Deliverables
+
+Clean folder structure
+
+Components system
+
+Reusable utilities
+
+Vanilla JS animations (GSAP optional)
+
+API integration for all backend endpoints
+
+httpOnly cookie-based authentication
+
+File upload UI (avatars, submissions, community images)
+
+🧠 Backend Requirements (Node.js + TypeScript)
+Tech Stack
+
+Node.js + TypeScript
+
+Express or NestJS
+
+PostgreSQL (primary DB)
+
+Redis (caching, streaks, sessions)
+
+S3-compatible storage
+
+Stripe payments
+
+Socket.IO (real-time notifications + chat)
+
+Docker + GitHub Actions
+
+Optional: Elasticsearch/PostgreSQL full-text search
+
+🏗 Core Backend Modules
+1. Users + Auth
+
+JWT + refresh tokens
+
+httpOnly cookies
+
+Roles: user, mentor, recruiter, admin
+
+Follow system (follow/unfollow, suggestions feed)
+
+2. XP System
+
+XP events
+
+XP ledger (immutable)
+
+Level formula (baseXP * n^1.4)
+
+Streak engine (Redis-based)
+
+Leaderboards (XP, streak, level, rating)
+
+3. Challenges
+
+Challenge listing
+
+Challenge detail
+
+Submission system
+
+Reviews system (mentor-weighted ratings)
+
+XP awarding rules
+
+Status workflow: pending → approved → xp_awarded
+
+4. Internships
+
+Free + paid track
+
+Unlock rules: XP, level, ratings, completed challenges
+
+Internship application system
+
+Internship dashboard with task uploads
+
+Track progress per task
+
+Auto certificate generation when:
+
+80% tasks completed
+
+4 months duration reached
+
+5. Recruiter System
+
+Recruiter dashboard
+
+View all candidates
+
+Open full profiles
+
+Post jobs
+
+Built-in messaging (real-time chat)
+
+Search candidates by skills, XP, level, ratings
+
+Filter system for shortlisting
+
+6. Jobs
+
+Job listing
+
+Job detail
+
+Apply button → sends profile to recruiter
+
+Job requirements: xp_required, level_required, skills
+
+7. Community System
+Feed + Engagement
+
+Working share and save buttons
+
+Multi-image posts (no cropping issues)
+
+Edit, delete, update images/content
+
+Suggested users to follow
+
+Discussion Page
+
+Threads + replies
+
+Topic-based discussions
+
+Events Tab
+
+Event listing
+
+Event registration form
+
+Auto notifications on event updates
+
+8. Notifications
+
+Email
+
+In-app notifications
+
+Real-time (Socket.IO)
+
+9. Moderation
+
+Report system
+
+Admin approval queue
+
+Verified mentors
+
+Review approval workflow
+
+10. Payments
+
+Stripe checkout sessions
+
+Paid internship unlocking
+
+Payment webhooks
+
+Refund endpoints
+
+Invoice & receipt generation
+
+11. Messaging System
+
+Recruiter ↔ Candidate chat
+
+Real-time updates
+
+Typing indicators
+
+Unread count
+
+🗄 Database Schema (PostgreSQL)
+
+Include tables:
+
+users (id, name, email, password_hash, avatar_url, role, bio, xp_total, level, streak_count, interests JSON, created_at)
+followers (user_id, follower_id)
+messages (id, sender_id, receiver_id, body, created_at, read_at)
+xp_events (id, user_id, source_type, source_id, xp_amount, created_at)
+challenges (...)
+challenge_submissions (...)
+reviews (...)
+internships (...)
+internship_tasks (...)
+internship_submissions (...)
+jobs (...)
+companies (...)
+community_posts (...)
+community_images (...)
+community_events (...)
+event_registrations (...)
+notifications (...)
+payments (...)
+admin_actions (...)
+reports (...)
+
+🔌 API Endpoints
+
+Include endpoints for Auth, Users, XP, Challenges, Submissions, Reviews, Internships, Jobs, Recruiters, Messaging, Community, Events, Admin, Payments, Notifications.
+
+(Generate standardized REST endpoints for each.)
+
+🔒 Security
+
+JWT + httpOnly cookies
+
+bcrypt/argon2 hashing
+
+CSRF protection
+
+Rate limiting
+
+Input validation (Zod/Joi)
+
+File type/size validation
+
+Sentry logging
+
+HTTPS-only
+
+Transactional DB operations
+
+⚙️ Testing
+
+Jest unit tests
+
+Supertest integration tests
+
+Playwright E2E
+
+Seed scripts
+
+Swagger/OpenAPI docs
